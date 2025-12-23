@@ -1,0 +1,390 @@
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --font-size: 16px;
+  --background: #fcf8f8; /* Light blue-gray background */
+  --foreground: #1e293b; /* Slate 800 */
+  --card: #ffffff;
+  --card-foreground: #1e293b; /* Slate 800 */
+  --popover: #ffffff;
+  --popover-foreground: #1e293b;
+  --primary: #0f172a; /* Navy blue/slate 900 */
+  --primary-foreground: #f8fafc; /* Slate 50 */
+  --secondary: #1e293b; /* Slate 800 */
+  --secondary-foreground: #f8fafc;
+  --muted: #f1f5f9; /* Slate 100 */
+  --muted-foreground: #64748b; /* Slate 500 */
+  --accent: #e2e8f0; /* Slate 200 */
+  --accent-foreground: #0f172a;
+  --destructive: #ef4444; /* Red 500 */
+  --destructive-foreground: #ffffff;
+  --border: #e2e8f0; /* Slate 200 */
+  --input: transparent;
+  --input-background: #f9f1f1; /* Slate 100 */
+  --switch-background: #cbd5e1; /* Slate 300 */
+  --font-weight-medium: 500;
+  --font-weight-normal: 400;
+  --ring: #94a3b8; /* Slate 400 */
+  
+  /* Chart colors - blue theme */
+  --chart-1: #3b82f6; /* Blue 500 */
+  --chart-2: #10b981; /* Emerald 500 */
+  --chart-3: #8b5cf6; /* Violet 500 */
+  --chart-4: #f59e0b; /* Amber 500 */
+  --chart-5: #ef4444; /* Red 500 */
+  
+  --radius: 0.75rem;
+  
+  /* Sidebar - Changed to RED theme */
+  --sidebar: #dc2626; /* Red 600 - merah untuk sidebar */
+  --sidebar-foreground: #fef2f2; /* Red 50 - teks terang di atas merah */
+  --sidebar-primary: #ffffff; /* Putih untuk aksen primer */
+  --sidebar-primary-foreground: #dc2626; /* Merah untuk teks di atas putih */
+  --sidebar-accent: #b91c1c; /* Red 700 - lebih gelap untuk hover/active */
+  --sidebar-accent-foreground: #ffffff; /* Putih untuk teks di atas aksen */
+  --sidebar-border: #b91c1c; /* Red 700 - border sidebar */
+  --sidebar-ring: #ffffff; /* Putih untuk ring/focus */
+  
+  /* Dashboard specific colors */
+  --dashboard-blue: #1d4ed8; /* Blue 700 */
+  --dashboard-green: #059669; /* Emerald 600 */
+  --dashboard-purple: #7c3aed; /* Violet 600 */
+  --dashboard-orange: #d97706; /* Amber 600 */
+  --dashboard-red: #dc2626; /* Red 600 */
+  --dashboard-yellow: #ca8a04; /* Yellow 600 */
+  
+  /* Card background variations */
+  --card-blue: #eff6ff; /* Blue 50 */
+  --card-green: #f0fdf4; /* Emerald 50 */
+  --card-purple: #faf5ff; /* Violet 50 */
+  --card-orange: #fffbeb; /* Amber 50 */
+  --card-red: #fef2f2; /* Red 50 */
+  --card-yellow: #fefce8; /* Yellow 50 */
+}
+
+.dark {
+  --background: #0f172a; /* Navy blue/slate 900 */
+  --foreground: #f8fafc; /* Slate 50 */
+  --card: #1e293b; /* Slate 800 */
+  --card-foreground: #f8fafc;
+  --popover: #1e293b;
+  --popover-foreground: #f8fafc;
+  --primary: #3b82f6; /* Blue 500 */
+  --primary-foreground: #0f172a;
+  --secondary: #334155; /* Slate 700 */
+  --secondary-foreground: #f8fafc;
+  --muted: #1e293b; /* Slate 800 */
+  --muted-foreground: #94a3b8; /* Slate 400 */
+  --accent: #334155; /* Slate 700 */
+  --accent-foreground: #f8fafc;
+  --destructive: #7f1d1d; /* Red 900 */
+  --destructive-foreground: #fecaca; /* Red 200 */
+  --border: #334155; /* Slate 700 */
+  --input: #1e293b; /* Slate 800 */
+  --ring: #3b82f6; /* Blue 500 */
+  --font-weight-medium: 500;
+  --font-weight-normal: 400;
+  
+  --chart-1: #60a5fa; /* Blue 400 */
+  --chart-2: #34d399; /* Emerald 400 */
+  --chart-3: #a78bfa; /* Violet 400 */
+  --chart-4: #fbbf24; /* Amber 400 */
+  --chart-5: #f87171; /* Red 400 */
+  
+  /* Sidebar - Changed to DARK RED for dark mode */
+  --sidebar: #7f1d1d; /* Red 900 - merah gelap untuk dark mode */
+  --sidebar-foreground: #fecaca; /* Red 200 - teks merah muda terang */
+  --sidebar-primary: #f87171; /* Red 400 */
+  --sidebar-primary-foreground: #0f172a;
+  --sidebar-accent: #991b1b; /* Red 800 */
+  --sidebar-accent-foreground: #fecaca;
+  --sidebar-border: #991b1b; /* Red 800 */
+  --sidebar-ring: #f87171; /* Red 400 */
+  
+  /* Dashboard colors for dark mode */
+  --dashboard-blue: #60a5fa; /* Blue 400 */
+  --dashboard-green: #34d399; /* Emerald 400 */
+  --dashboard-purple: #a78bfa; /* Violet 400 */
+  --dashboard-orange: #fbbf24; /* Amber 400 */
+  --dashboard-red: #f87171; /* Red 400 */
+  --dashboard-yellow: #facc15; /* Yellow 400 */
+  
+  /* Card background variations for dark mode */
+  --card-blue: #1e40af; /* Blue 800 */
+  --card-green: #065f46; /* Emerald 800 */
+  --card-purple: #5b21b6; /* Violet 800 */
+  --card-orange: #92400e; /* Amber 800 */
+  --card-red: #991b1b; /* Red 800 */
+  --card-yellow: #854d0e; /* Yellow 800 */
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-input-background: var(--input-background);
+  --color-switch-background: var(--switch-background);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  
+  /* Dashboard colors */
+  --color-dashboard-blue: var(--dashboard-blue);
+  --color-dashboard-green: var(--dashboard-green);
+  --color-dashboard-purple: var(--dashboard-purple);
+  --color-dashboard-orange: var(--dashboard-orange);
+  --color-dashboard-red: var(--dashboard-red);
+  --color-dashboard-yellow: var(--dashboard-yellow);
+  
+  /* Card background colors */
+  --color-card-blue: var(--card-blue);
+  --color-card-green: var(--card-green);
+  --color-card-purple: var(--card-purple);
+  --color-card-orange: var(--card-orange);
+  --color-card-red: var(--card-red);
+  --color-card-yellow: var(--card-yellow);
+  
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  html {
+    font-size: var(--font-size);
+  }
+
+  /* Typography styles */
+  h1 {
+    font-size: var(--text-2xl);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.5;
+    color: var(--primary);
+  }
+
+  h2 {
+    font-size: var(--text-xl);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.5;
+    color: var(--primary);
+  }
+
+  h3 {
+    font-size: var(--text-lg);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.5;
+    color: var(--secondary);
+  }
+
+  h4 {
+    font-size: var(--text-base);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.5;
+  }
+
+  label {
+    font-size: var(--text-base);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.5;
+  }
+
+  button {
+    font-size: var(--text-base);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.5;
+  }
+
+  input {
+    font-size: var(--text-base);
+    font-weight: var(--font-weight-normal);
+    line-height: 1.5;
+  }
+}
+
+@layer components {
+  /* Dashboard specific components */
+  .dashboard-header {
+    @apply text-2xl font-bold text-primary mb-2;
+  }
+  
+  .dashboard-subheader {
+    @apply text-lg font-semibold text-secondary mb-4;
+  }
+  
+  .dashboard-card {
+    @apply bg-card rounded-xl border border-border p-6 shadow-sm;
+  }
+  
+  .stat-card {
+    @apply bg-white rounded-lg border border-slate-200 p-4 shadow-xs;
+  }
+  
+  .stat-value {
+    @apply text-2xl font-bold text-primary;
+  }
+  
+  .stat-label {
+    @apply text-sm text-muted-foreground mt-1;
+  }
+  
+  /* Status badges */
+  .status-active {
+    @apply bg-blue-100 text-blue-800 text-xs font-medium px-2.5 py-0.5 rounded-full;
+  }
+  
+  .status-completed {
+    @apply bg-green-100 text-green-800 text-xs font-medium px-2.5 py-0.5 rounded-full;
+  }
+  
+  .status-pending {
+    @apply bg-yellow-100 text-yellow-800 text-xs font-medium px-2.5 py-0.5 rounded-full;
+  }
+  
+  .status-on-hold {
+    @apply bg-orange-100 text-orange-800 text-xs font-medium px-2.5 py-0.5 rounded-full;
+  }
+  
+  /* Navigation items */
+  .nav-item {
+    @apply flex items-center gap-3 px-3 py-3 rounded-lg transition-colors;
+  }
+  
+  .nav-item-active {
+    @apply bg-sidebar-accent text-sidebar-foreground;
+  }
+  
+  .nav-item-inactive {
+    @apply text-sidebar-foreground/80 hover:bg-sidebar-accent hover:text-sidebar-foreground;
+  }
+  
+  /* Button variants */
+  .btn-primary {
+    @apply bg-primary text-primary-foreground hover:bg-primary/90 px-4 py-2 rounded-lg font-medium transition-colors;
+  }
+  
+  .btn-secondary {
+    @apply bg-secondary text-secondary-foreground hover:bg-secondary/90 px-4 py-2 rounded-lg font-medium transition-colors;
+  }
+  
+  .btn-outline {
+    @apply border border-border hover:bg-accent px-4 py-2 rounded-lg font-medium transition-colors;
+  }
+}
+
+@layer utilities {
+  /* Text colors */
+  .text-dashboard-blue {
+    color: var(--dashboard-blue);
+  }
+  
+  .text-dashboard-green {
+    color: var(--dashboard-green);
+  }
+  
+  .text-dashboard-purple {
+    color: var(--dashboard-purple);
+  }
+  
+  .text-dashboard-orange {
+    color: var(--dashboard-orange);
+  }
+  
+  .text-dashboard-red {
+    color: var(--dashboard-red);
+  }
+  
+  .text-dashboard-yellow {
+    color: var(--dashboard-yellow);
+  }
+  
+  /* Background colors */
+  .bg-dashboard-blue {
+    background-color: var(--card-blue);
+  }
+  
+  .bg-dashboard-green {
+    background-color: var(--card-green);
+  }
+  
+  .bg-dashboard-purple {
+    background-color: var(--card-purple);
+  }
+  
+  .bg-dashboard-orange {
+    background-color: var(--card-orange);
+  }
+  
+  .bg-dashboard-red {
+    background-color: var(--card-red);
+  }
+  
+  .bg-dashboard-yellow {
+    background-color: var(--card-yellow);
+  }
+  
+  /* Border colors */
+  .border-dashboard-blue {
+    border-color: var(--dashboard-blue);
+  }
+  
+  .border-dashboard-green {
+    border-color: var(--dashboard-green);
+  }
+  
+  .border-dashboard-purple {
+    border-color: var(--dashboard-purple);
+  }
+  
+  .border-dashboard-orange {
+    border-color: var(--dashboard-orange);
+  }
+  
+  .border-dashboard-red {
+    border-color: var(--dashboard-red);
+  }
+  
+  .border-dashboard-yellow {
+    border-color: var(--dashboard-yellow);
+  }
+}
+
+/* Tambahkan di theme.css */
+.debug-sidebar {
+  background-color: var(--sidebar) !important;
+  color: var(--sidebar-foreground) !important;
+}

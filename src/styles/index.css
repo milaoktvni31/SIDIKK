@@ -1,0 +1,115 @@
+@import './fonts.css';
+@import './tailwind.css';
+@import './theme.css';
+/* Tambahkan ke index.css */
+@layer components {
+  .sidebar-transition {
+    transition: width 0.3s ease-in-out;
+  }
+  
+  .nav-item {
+    @apply flex items-center gap-3 px-3 py-3 rounded-lg transition-colors;
+  }
+  
+  .nav-item-active {
+    @apply bg-blue-50 text-blue-700 border border-blue-200;
+  }
+  
+  .nav-item-inactive {
+    @apply text-gray-700 hover:bg-gray-50;
+  }
+  
+  .main-content-transition {
+    transition: margin-left 0.3s ease-in-out;
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+  .sidebar {
+    transform: translateX(-100%);
+  }
+  
+  .sidebar-open {
+    transform: translateX(0);
+  }
+}
+
+  /* Tambahkan ke file CSS global */
+html, body {
+  height: 100%;
+  overflow: hidden; /* Mencegah scroll di body */
+}
+
+/* Untuk memastikan sticky behavior bekerja */
+.sticky-sidebar {
+  position: -webkit-sticky;
+  position: sticky;
+  top: 0;
+  align-self: flex-start;
+}
+
+/* Untuk scrollbar custom (opsional) */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
+
+/* Reset dasar untuk scroll */
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+/* Pastikan tidak ada overflow yang dihidden */
+body {
+  overflow: auto;
+}
+
+/* Untuk layout flex yang benar */
+#root {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Scrollbar custom (opsional) */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
+
+/* Untuk mobile */
+@media (max-width: 1023px) {
+  .sticky {
+    position: -webkit-sticky;
+    position: sticky;
+  }
+}
